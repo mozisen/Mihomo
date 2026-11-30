@@ -6,4 +6,4 @@
 hostname = %APPEND% sb.sb
 
 [Script]
-sbsb-token-grabber = type=http-request,pattern=^https?:\/\/sb\.sb\/,requires-body=1,max-size=-1,script-path=https://替换成你托管的/sbsb-token.js,timeout=10
+sbsb-token-grabber = type=http-request,pattern=^https?:\/\/sb\.sb\/,requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/mozisen/Mihomo/refs/heads/smart_core/scripts/sbsb-token.js,timeout=10
