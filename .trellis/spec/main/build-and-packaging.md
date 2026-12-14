@@ -20,8 +20,11 @@
 
 - Every change that reaches the user is a release: bump the patch version in
   `package.json`, commit, push, build on CI, then publish to ECHO with
-  `scripts/release-echo.sh <artifact dir> "<notes>"`.
-- ECHO (`termark` asset `ECHO`, also reverse-proxies mx.voee.de) serves
+  `scripts/release-echo.sh <run-id|latest> "<notes>"`, run on OVH as `weerp` (ssh alias `echo-nexo`).
+  It only publishes the "Windows x64" artifact of a successful `Build Windows` run on `smart_core`
+  (checks installer version == `package.json` at that commit; `DRY_RUN=1` checks only; same version
+  as online needs `FORCE=1`). Never publish local builds.
+- ECHO (154.17.11.216, root; also reverse-proxies mx.voee.de — touch nothing else there) serves
   `https://echo.voee.de/nexo/` from `/srv/nexo-updates/nexo` via
   `/etc/nginx/conf.d/echo.voee.de.conf`; Let's Encrypt cert renews with certbot.timer.
 - `latest.json`: `{ version, notes, releasedAt, assets: { win32: { x64: { file, sha256, size } } } }`.
