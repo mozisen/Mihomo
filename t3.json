@@ -1,0 +1,8 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    { "name": "Test", "command": "pnpm test", "icon": "test" },
+    { "name": "Review", "command": "pnpm run review", "icon": "check" }
+  ]
+}
