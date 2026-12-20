@@ -9,6 +9,7 @@ import type {
 import type { NexoAccountState } from '../../../shared/nexo'
 import type { ExitIpInfo, SiteKey } from '../../../shared/netcheck'
 import type { UpdatePromptState } from '../../../shared/update'
+import type { UserRule, UserRulesStatus } from '../../../shared/user-rules'
 
 function checkIpcError<T>(response: unknown): T {
   if (response && typeof response === 'object' && 'invokeError' in response) {
@@ -119,6 +120,9 @@ interface IpcApi {
   getRuntimeConfig: () => Promise<IMihomoConfig>
   getFilePath: (ext: string[], title?: string, filterName?: string) => Promise<string[] | undefined>
   readImageFileDataURL: (filePath: string) => Promise<string>
+  // Local rules
+  getUserRules: () => Promise<UserRulesStatus>
+  setUserRules: (rules: UserRule[]) => Promise<void>
   // Core
   restartCore: () => Promise<void>
   getSmartModelStatus: () => Promise<ISmartModelStatus>
@@ -262,6 +266,9 @@ export const {
   getRuntimeConfig,
   getFilePath,
   readImageFileDataURL,
+  // Local rules
+  getUserRules,
+  setUserRules,
   // Core
   restartCore,
   getSmartModelStatus,
