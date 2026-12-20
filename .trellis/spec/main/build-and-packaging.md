@@ -11,7 +11,9 @@
 - `electron-builder.yml`: productName `nexo` (lower case everywhere: install dir, exe,
   shortcuts, UI), appId `com.nexo.app`, artifacts `nexo-*`;
   no file associations.
-- Windows CI: push `main:smart_core` to `mozisen/Mihomo`, then
+- Windows CI: `smart_core` and `main` are protected by `.githooks/pre-push` (no direct push,
+  no force push; never `--no-verify`). Push a feature branch, open a PR into `smart_core` and
+  let the user merge it (agents must not merge). After the merge, fast-forward the local branch and run
   `gh workflow run build-windows.yml -R mozisen/Mihomo --ref smart_core -f arch=x64`;
   artifact "Windows x64" contains setup.exe and portable .7z (users want only setup.exe).
 - Regression guards for packaging decisions: `src/main/brand.test.ts`.
@@ -19,7 +21,7 @@
 ## Releases and auto update
 
 - Every change that reaches the user is a release: bump the patch version in
-  `package.json`, commit, push, build on CI, then publish to ECHO with
+  `package.json`, commit, merge via PR, build on CI, then publish to ECHO with
   `scripts/release-echo.sh <run-id|latest> "<notes>"`, run on OVH as `weerp` (ssh alias `echo-nexo`).
   It only publishes the "Windows x64" artifact of a successful `Build Windows` run on `smart_core`
   (checks installer version == `package.json` at that commit; `DRY_RUN=1` checks only; same version
