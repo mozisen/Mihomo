@@ -71,6 +71,7 @@ import {
   setupFirewall
 } from '../sys/misc'
 import { getRuntimeConfig } from '../core/factory'
+import { getUserRulesStatus, setUserRules } from '../config/userRules'
 import {
   nexoCancel2fa,
   nexoGetAccountState,
@@ -266,6 +267,9 @@ const rawAsyncHandlers: Record<string, AsyncFn> = {
   setFileStr,
   convertMrsRuleset,
   getRuntimeConfig,
+  // Local rules
+  getUserRules: getUserRulesStatus,
+  setUserRules,
   // Core
   restartCore,
   getSmartModelStatus,
