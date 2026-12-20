@@ -43,3 +43,7 @@ never `alert()`.
 
 - Removing a component but leaving its i18n keys, IPC channel or preload whitelist entry.
 - Re-introducing an "edit mode" on rules/proxies/resources — these pages are view-only now.
+  Exception (requested by the user): the rules page has a "本地规则" button opening
+  `components/rules/user-rules-modal.tsx`, which edits only the global local rules
+  (types/validation in `src/shared/user-rules.ts`, IPC `getUserRules` / `setUserRules`).
+  Subscription rules stay read-only.
