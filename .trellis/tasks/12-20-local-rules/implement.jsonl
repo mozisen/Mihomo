@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/main/index.md", "reason": "Main process checklist"}
+{"file": ".trellis/spec/main/architecture.md", "reason": "Runtime config flow in factory.ts, file/logging conventions"}
+{"file": ".trellis/spec/main/ipc-and-security.md", "reason": "Adding IPC in three places; NEXO guard"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Renderer conventions, i18n in 5 locales"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "HeroUI + Tailwind modal/component style"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "SWR / useRules refresh"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Shared modules and ambient types"}

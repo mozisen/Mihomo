@@ -1,8 +1,10 @@
 import BasePage from '@renderer/components/base/base-page'
 import RuleItem from '@renderer/components/rules/rule-item'
+import UserRulesModal from '@renderer/components/rules/user-rules-modal'
 import { Virtuoso } from 'react-virtuoso'
 import { useEffect, useMemo, useState } from 'react'
-import { Divider, Input } from '@heroui/react'
+import { Button, Divider, Input } from '@heroui/react'
+import { MdOutlineEditNote } from 'react-icons/md'
 import { useRules } from '@renderer/hooks/use-rules'
 import { includesIgnoreCase } from '@renderer/utils/includes'
 import { useTranslation } from 'react-i18next'
@@ -10,7 +12,8 @@ import { useTranslation } from 'react-i18next'
 const RULES_FILTER_KEY = 'rules-filter'
 
 const Rules: React.FC = () => {
-  const { rules } = useRules()
+  const { rules, mutate } = useRules()
+  const [userRulesOpen, setUserRulesOpen] = useState(false)
   const [filter, setFilter] = useState(() => localStorage.getItem(RULES_FILTER_KEY) || '')
   const { t } = useTranslation()
 
@@ -32,8 +35,11 @@ const Rules: React.FC = () => {
 
   return (
     <BasePage title={t('rules.title')}>
+      {userRulesOpen && (
+        <UserRulesModal onClose={() => setUserRulesOpen(false)} onSaved={() => mutate()} />
+      )}
       <div className="sticky top-0 z-40 bg-background">
-        <div className="flex p-2">
+        <div className="flex gap-2 p-2">
           <Input
             size="sm"
             value={filter}
@@ -41,6 +47,15 @@ const Rules: React.FC = () => {
             isClearable
             onValueChange={setFilter}
           />
+          <Button
+            size="sm"
+            variant="flat"
+            className="shrink-0"
+            startContent={<MdOutlineEditNote className="text-lg" />}
+            onPress={() => setUserRulesOpen(true)}
+          >
+            {t('rules.userRules.button')}
+          </Button>
         </div>
         <Divider />
       </div>

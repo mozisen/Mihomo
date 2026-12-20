@@ -27,6 +27,7 @@ import { decryptAgeContent } from '../utils/age'
 import { DEFAULT_CONTROL_DNS, DEFAULT_CONTROL_SNIFF } from '../../shared/appConfig'
 import { atomicWriteFile } from '../utils/safeFile'
 import { compileLocalRuntime } from '../local/service'
+import { applyUserRules, getUserRules } from '../config/userRules'
 import { isLocalProfile } from '../../shared/local-config'
 import { exitListenerPort, injectExitListener, setActiveExitGroup } from './exitListener'
 import { evaluateDnsOverrideGuard, type DnsOverrideGuardResult } from './dnsOverrideGuard'
@@ -186,11 +187,13 @@ export async function generateProfile(
     ageSecretKey
   )
   const profileWithRuleOverride = await applyRuleOverride(profileId, profileWithNormalOverride)
-  const currentProfile = await applyOverrides(
+  const profileWithSmartOverride = await applyOverrides(
     profileWithRuleOverride,
     overrideIds.smart,
     ageSecretKey
   )
+  // 全局本地规则放在 Smart 覆写之后：优先级最高，目标策略组也不会被 Smart 替换
+  const currentProfile = applyUserRules(profileWithSmartOverride, await getUserRules())
 
   // 根据开关状态过滤控制配置
   controledMihomoConfig = { ...controledMihomoConfig }

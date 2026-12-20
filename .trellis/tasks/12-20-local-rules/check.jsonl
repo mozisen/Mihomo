@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/main/ipc-and-security.md", "reason": "Verify IPC registered in all three places and guard impact"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint/format/typecheck, tests, forbidden patterns"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "UI and i18n conventions"}
+{"file": ".trellis/spec/main/architecture.md", "reason": "Config generation order"}

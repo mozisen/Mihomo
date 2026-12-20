@@ -23,6 +23,16 @@ src/main/
 - otherwise `getProfile(id)` (decrypts the NEXO profile when needed),
 then merges `controledMihomo` settings, DNS guard, overrides and writes the runtime YAML.
 
+Merge order: normal overrides → per-profile rule override (`rules/<id>.yaml`) → Smart override
+→ **global local rules** (`config/userRules.ts`, `<dataDir>/local-rules.yaml`) → `controledMihomo`.
+- Local rules are prepended to `rules` *after* the Smart override, otherwise Smart rewrites their
+  targets to the Smart group. Targets resolve exactly, then via the `(Smart Group)` rename.
+- A rule whose target is missing is skipped (logged), never emitted: mihomo rejects the whole
+  config on an unknown policy.
+- The file is independent of every profile id, so subscription updates / NEXO sync never touch it.
+- `config/userRules.ts` must not statically import `core/factory` or `core/mihomoApi` (cycle);
+  it imports them dynamically.
+
 ## NEXO account
 
 - `accountService.sync()` → profile + subscriptions + token → `downloadSubscription()`

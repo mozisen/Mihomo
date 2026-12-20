@@ -78,6 +78,9 @@ const validInvokeChannels = [
   'getRuntimeConfig',
   'getFilePath',
   'readImageFileDataURL',
+  // Local rules
+  'getUserRules',
+  'setUserRules',
   // Core
   'restartCore',
   'getSmartModelStatus',

@@ -217,3 +217,8 @@ export function rulesDir(): string {
 export function rulePath(id: string): string {
   return path.join(rulesDir(), `${id}.yaml`)
 }
+
+// 全局本地分流规则；不放进 rules/，避免与按订阅 id 命名的规则覆写文件冲突
+export function localRulesPath(): string {
+  return path.join(dataDir(), 'local-rules.yaml')
+}
